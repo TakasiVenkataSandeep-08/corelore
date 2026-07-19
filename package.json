@@ -1,0 +1,67 @@
+{
+  "name": "corelore",
+  "version": "0.1.0",
+  "description": "Your team's lore, with receipts \u2014 point Corelore at any folder of markdown and agents get accurate, cited, freshness-aware answers over MCP. Local-first, zero config.",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "retrieval",
+    "rag",
+    "markdown",
+    "knowledge-base",
+    "ai-agents",
+    "claude",
+    "cursor",
+    "embeddings",
+    "citations",
+    "docs",
+    "obsidian",
+    "local-first"
+  ],
+  "license": "Apache-2.0",
+  "author": "Sandeep Venkata Takasi <venkatas@geekyants.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TakasiVenkataSandeep-08/corelore.git"
+  },
+  "homepage": "https://github.com/TakasiVenkataSandeep-08/corelore#readme",
+  "bugs": {
+    "url": "https://github.com/TakasiVenkataSandeep-08/corelore/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "corelore": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "NOTICE",
+    "TELEMETRY.md"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "prepack": "npm run build",
+    "test": "vitest run",
+    "test:integration": "vitest run --config vitest.integration.config.ts",
+    "lint": "eslint src",
+    "typecheck": "tsc --noEmit",
+    "bench": "npm run build && node dist/cli.js bench"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^3.8.1",
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "commander": "^13.1.0",
+    "yaml": "^2.9.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "eslint": "^9.28.0",
+    "prettier": "^3.5.0",
+    "tsup": "^8.5.0",
+    "typescript": "^5.8.0",
+    "typescript-eslint": "^8.33.0",
+    "vitest": "^3.2.0"
+  }
+}
