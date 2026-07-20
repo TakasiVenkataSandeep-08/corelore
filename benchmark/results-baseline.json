@@ -1,0 +1,1774 @@
+{
+ "summary": {
+  "A naive-dense": {
+   "fail_pct": 22.2,
+   "recall_pct": 87.0,
+   "lookup_fail": 4.2,
+   "multihop_fail": 55.6,
+   "global_fail": 66.7
+  },
+  "B naive-bm25": {
+   "fail_pct": 25.0,
+   "recall_pct": 84.7,
+   "lookup_fail": 4.2,
+   "multihop_fail": 66.7,
+   "global_fail": 66.7
+  },
+  "C naive-hybrid": {
+   "fail_pct": 22.2,
+   "recall_pct": 89.8,
+   "lookup_fail": 0.0,
+   "multihop_fail": 66.7,
+   "global_fail": 66.7
+  },
+  "D structured-hybrid": {
+   "fail_pct": 13.9,
+   "recall_pct": 93.5,
+   "lookup_fail": 0.0,
+   "multihop_fail": 44.4,
+   "global_fail": 33.3
+  }
+ },
+ "detail": [
+  {
+   "q": "What is the freshness SLA on the orders table?",
+   "cat": "lookup",
+   "gold": [
+    "tables/orders.md"
+   ],
+   "A naive-dense": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "tables/orders.md",
+     "runbooks/gdpr-deletion.md",
+     "tables/orders_legacy.md",
+     "tables/subscriptions.md"
+    ]
+   },
+   "B naive-bm25": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "tables/orders.md",
+     "apis/orders-api.md",
+     "tables/customers.md",
+     "runbooks/freshness-alert.md"
+    ]
+   },
+   "C naive-hybrid": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "tables/orders.md",
+     "runbooks/gdpr-deletion.md",
+     "apis/orders-api.md",
+     "tables/customers.md",
+     "tables/orders_legacy.md"
+    ]
+   },
+   "D structured-hybrid": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "tables/orders.md",
+     "runbooks/freshness-alert.md",
+     "runbooks/gdpr-deletion.md"
+    ]
+   }
+  },
+  {
+   "q": "Which column joins orders to customers?",
+   "cat": "lookup",
+   "gold": [
+    "tables/orders.md"
+   ],
+   "A naive-dense": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "tables/orders.md",
+     "tables/customers.md",
+     "tables/subscriptions.md",
+     "tables/refunds.md"
+    ]
+   },
+   "B naive-bm25": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "tables/customers.md",
+     "policies/pii-handling.md",
+     "tables/orders.md",
+     "tables/subscriptions.md"
+    ]
+   },
+   "C naive-hybrid": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "tables/customers.md",
+     "tables/orders.md",
+     "tables/subscriptions.md",
+     "tables/payments.md"
+    ]
+   },
+   "D structured-hybrid": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "tables/orders.md",
+     "tables/customers.md",
+     "tables/subscriptions.md"
+    ]
+   }
+  },
+  {
+   "q": "Why was the legacy orders table deprecated?",
+   "cat": "lookup",
+   "gold": [
+    "tables/orders_legacy.md"
+   ],
+   "A naive-dense": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "tables/orders_legacy.md",
+     "tables/orders.md",
+     "apis/deprecations.md",
+     "tables/subscriptions.md",
+     "policies/access-control.md"
+    ]
+   },
+   "B naive-bm25": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "tables/orders_legacy.md",
+     "policies/access-control.md",
+     "apis/auth-api.md",
+     "apis/deprecations.md",
+     "apis/orders-api.md"
+    ]
+   },
+   "C naive-hybrid": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "tables/orders_legacy.md",
+     "policies/access-control.md",
+     "apis/deprecations.md",
+     "tables/orders.md",
+     "tables/payments.md"
+    ]
+   },
+   "D structured-hybrid": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "tables/orders_legacy.md",
+     "policies/access-control.md",
+     "tables/orders.md"
+    ]
+   }
+  },
+  {
+   "q": "How long are raw product events retained?",
+   "cat": "lookup",
+   "gold": [
+    "tables/events_raw.md"
+   ],
+   "A naive-dense": {
+    "allrecall": false,
+    "recall": 0.0,
+    "docs": [
+     "policies/data-retention.md",
+     "tables/orders.md",
+     "tables/sessions.md",
+     "runbooks/gdpr-deletion.md",
+     "apis/deprecations.md"
+    ]
+   },
+   "B naive-bm25": {
+    "allrecall": false,
+    "recall": 0.0,
+    "docs": [
+     "tables/sessions.md",
+     "policies/data-retention.md",
+     "runbooks/gdpr-deletion.md",
+     "runbooks/warehouse-cost-spike.md",
+     "metrics/mau.md"
+    ]
+   },
+   "C naive-hybrid": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "policies/data-retention.md",
+     "tables/sessions.md",
+     "runbooks/gdpr-deletion.md",
+     "tables/events_raw.md",
+     "apis/webhooks.md"
+    ]
+   },
+   "D structured-hybrid": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "policies/data-retention.md",
+     "tables/sessions.md",
+     "tables/events_raw.md"
+    ]
+   }
+  },
+  {
+   "q": "Which table should I use for long-range engagement analysis beyond 90 days?",
+   "cat": "lookup",
+   "gold": [
+    "tables/sessions.md"
+   ],
+   "A naive-dense": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "tables/sessions.md",
+     "policies/data-retention.md",
+     "runbooks/schema-migration.md",
+     "policies/access-control.md",
+     "runbooks/warehouse-cost-spike.md"
+    ]
+   },
+   "B naive-bm25": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "tables/sessions.md",
+     "tables/events_raw.md",
+     "metrics/ltv-90d.md",
+     "metrics/nrr.md"
+    ]
+   },
+   "C naive-hybrid": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "tables/sessions.md",
+     "tables/events_raw.md",
+     "policies/data-retention.md",
+     "metrics/nrr.md"
+    ]
+   },
+   "D structured-hybrid": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "tables/sessions.md",
+     "policies/data-retention.md",
+     "tables/events_raw.md",
+     "tables/orders_legacy.md"
+    ]
+   }
+  },
+  {
+   "q": "What happens to the payments table when processor webhooks back up?",
+   "cat": "lookup",
+   "gold": [
+    "tables/payments.md"
+   ],
+   "A naive-dense": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "tables/payments.md",
+     "runbooks/payment-webhook-outage.md",
+     "runbooks/warehouse-cost-spike.md",
+     "apis/webhooks.md"
+    ]
+   },
+   "B naive-bm25": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "runbooks/payment-webhook-outage.md",
+     "tables/payments.md",
+     "runbooks/freshness-alert.md",
+     "apis/auth-api.md",
+     "metrics/nrr.md"
+    ]
+   },
+   "C naive-hybrid": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "tables/payments.md",
+     "runbooks/payment-webhook-outage.md",
+     "runbooks/warehouse-cost-spike.md",
+     "tables/orders.md",
+     "runbooks/freshness-alert.md"
+    ]
+   },
+   "D structured-hybrid": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "runbooks/payment-webhook-outage.md",
+     "tables/payments.md"
+    ]
+   }
+  },
+  {
+   "q": "Are refunds reflected in the orders table total_usd column?",
+   "cat": "lookup",
+   "gold": [
+    "tables/orders.md"
+   ],
+   "A naive-dense": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "tables/orders.md",
+     "metrics/ltv-90d.md",
+     "tables/refunds.md"
+    ]
+   },
+   "B naive-bm25": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "tables/orders.md",
+     "tables/payments.md",
+     "tables/refunds.md"
+    ]
+   },
+   "C naive-hybrid": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "tables/orders.md",
+     "tables/refunds.md",
+     "metrics/ltv-90d.md"
+    ]
+   },
+   "D structured-hybrid": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "tables/orders.md",
+     "tables/refunds.md",
+     "metrics/ltv-90d.md"
+    ]
+   }
+  },
+  {
+   "q": "What is excluded from the NRR calculation?",
+   "cat": "lookup",
+   "gold": [
+    "metrics/nrr.md"
+   ],
+   "A naive-dense": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "tables/refunds.md",
+     "metrics/nrr.md",
+     "tables/orders.md",
+     "tables/subscriptions.md"
+    ]
+   },
+   "B naive-bm25": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "metrics/nrr.md",
+     "metrics/cac.md",
+     "tables/refunds.md",
+     "tables/subscriptions.md"
+    ]
+   },
+   "C naive-hybrid": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "metrics/nrr.md",
+     "tables/refunds.md",
+     "tables/subscriptions.md",
+     "metrics/cac.md"
+    ]
+   },
+   "D structured-hybrid": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "metrics/nrr.md",
+     "metrics/cac.md",
+     "tables/refunds.md",
+     "tables/subscriptions.md"
+    ]
+   }
+  },
+  {
+   "q": "Why do naive queries overstate churn by about 3x?",
+   "cat": "lookup",
+   "gold": [
+    "metrics/churn-rate.md"
+   ],
+   "A naive-dense": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "metrics/churn-rate.md",
+     "runbooks/warehouse-cost-spike.md",
+     "metrics/nrr.md",
+     "runbooks/payment-webhook-outage.md"
+    ]
+   },
+   "B naive-bm25": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "metrics/churn-rate.md",
+     "tables/subscriptions.md",
+     "runbooks/warehouse-cost-spike.md",
+     "metrics/mau.md"
+    ]
+   },
+   "C naive-hybrid": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "metrics/churn-rate.md",
+     "runbooks/warehouse-cost-spike.md",
+     "tables/subscriptions.md",
+     "runbooks/payment-webhook-outage.md"
+    ]
+   },
+   "D structured-hybrid": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "metrics/churn-rate.md",
+     "runbooks/warehouse-cost-spike.md",
+     "tables/subscriptions.md",
+     "tables/orders_legacy.md"
+    ]
+   }
+  },
+  {
+   "q": "Does LTV 90d include shipping charges?",
+   "cat": "lookup",
+   "gold": [
+    "metrics/ltv-90d.md"
+   ],
+   "A naive-dense": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "tables/orders.md",
+     "tables/refunds.md",
+     "policies/vendor-approval.md",
+     "tables/events_raw.md",
+     "metrics/ltv-90d.md"
+    ]
+   },
+   "B naive-bm25": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "tables/refunds.md",
+     "metrics/ltv-90d.md",
+     "tables/payments.md",
+     "tables/subscriptions.md"
+    ]
+   },
+   "C naive-hybrid": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "tables/refunds.md",
+     "metrics/ltv-90d.md",
+     "tables/orders.md",
+     "tables/events_raw.md"
+    ]
+   },
+   "D structured-hybrid": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "metrics/ltv-90d.md",
+     "tables/refunds.md",
+     "tables/subscriptions.md"
+    ]
+   }
+  },
+  {
+   "q": "What counts as an activated signup?",
+   "cat": "lookup",
+   "gold": [
+    "metrics/activation-rate.md"
+   ],
+   "A naive-dense": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "metrics/activation-rate.md",
+     "apis/webhooks.md",
+     "runbooks/gdpr-deletion.md",
+     "metrics/churn-rate.md",
+     "metrics/nrr.md"
+    ]
+   },
+   "B naive-bm25": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "metrics/activation-rate.md",
+     "runbooks/schema-migration.md",
+     "runbooks/freshness-alert.md",
+     "policies/access-control.md"
+    ]
+   },
+   "C naive-hybrid": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "metrics/activation-rate.md",
+     "apis/webhooks.md",
+     "policies/access-control.md",
+     "policies/vendor-approval.md",
+     "metrics/nrr.md"
+    ]
+   },
+   "D structured-hybrid": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "metrics/activation-rate.md",
+     "policies/access-control.md",
+     "metrics/nrr.md",
+     "policies/vendor-approval.md",
+     "apis/webhooks.md"
+    ]
+   }
+  },
+  {
+   "q": "Why do the board MAU number and the product dashboard MAU differ?",
+   "cat": "lookup",
+   "gold": [
+    "metrics/mau.md"
+   ],
+   "A naive-dense": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "metrics/mau.md",
+     "tables/sessions.md",
+     "tables/subscriptions.md",
+     "policies/pii-handling.md",
+     "tables/refunds.md"
+    ]
+   },
+   "B naive-bm25": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "metrics/mau.md",
+     "tables/sessions.md",
+     "runbooks/payment-webhook-outage.md",
+     "tables/refunds.md",
+     "apis/webhooks.md"
+    ]
+   },
+   "C naive-hybrid": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "metrics/mau.md",
+     "tables/sessions.md",
+     "tables/refunds.md",
+     "apis/webhooks.md",
+     "runbooks/warehouse-cost-spike.md"
+    ]
+   },
+   "D structured-hybrid": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "metrics/mau.md",
+     "tables/sessions.md",
+     "tables/orders_legacy.md",
+     "tables/refunds.md"
+    ]
+   }
+  },
+  {
+   "q": "Are brand campaigns included in CAC?",
+   "cat": "lookup",
+   "gold": [
+    "metrics/cac.md"
+   ],
+   "A naive-dense": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "metrics/cac.md",
+     "metrics/nrr.md",
+     "tables/refunds.md",
+     "metrics/mau.md"
+    ]
+   },
+   "B naive-bm25": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "metrics/cac.md",
+     "metrics/ltv-90d.md",
+     "tables/orders.md",
+     "runbooks/gdpr-deletion.md",
+     "tables/payments.md"
+    ]
+   },
+   "C naive-hybrid": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "metrics/cac.md",
+     "metrics/mau.md",
+     "runbooks/gdpr-deletion.md",
+     "runbooks/schema-migration.md",
+     "metrics/activation-rate.md"
+    ]
+   },
+   "D structured-hybrid": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "metrics/cac.md",
+     "metrics/ltv-90d.md",
+     "metrics/nrr.md",
+     "metrics/churn-rate.md"
+    ]
+   }
+  },
+  {
+   "q": "Who gets paged when the freshness alert is caused by the source system?",
+   "cat": "lookup",
+   "gold": [
+    "runbooks/freshness-alert.md"
+   ],
+   "A naive-dense": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "tables/orders.md",
+     "runbooks/freshness-alert.md",
+     "runbooks/oncall-escalation.md",
+     "runbooks/warehouse-cost-spike.md",
+     "runbooks/payment-webhook-outage.md"
+    ]
+   },
+   "B naive-bm25": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "tables/orders.md",
+     "runbooks/freshness-alert.md",
+     "runbooks/oncall-escalation.md",
+     "metrics/nrr.md",
+     "policies/incident-severity.md"
+    ]
+   },
+   "C naive-hybrid": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "tables/orders.md",
+     "runbooks/freshness-alert.md",
+     "runbooks/oncall-escalation.md",
+     "runbooks/warehouse-cost-spike.md",
+     "tables/refunds.md"
+    ]
+   },
+   "D structured-hybrid": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "runbooks/freshness-alert.md",
+     "runbooks/oncall-escalation.md",
+     "tables/orders.md"
+    ]
+   }
+  },
+  {
+   "q": "When does a payment webhook gap become a SEV-2?",
+   "cat": "lookup",
+   "gold": [
+    "runbooks/payment-webhook-outage.md"
+   ],
+   "A naive-dense": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "runbooks/payment-webhook-outage.md",
+     "tables/payments.md",
+     "policies/incident-severity.md"
+    ]
+   },
+   "B naive-bm25": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "tables/payments.md",
+     "runbooks/payment-webhook-outage.md",
+     "policies/incident-severity.md"
+    ]
+   },
+   "C naive-hybrid": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "runbooks/payment-webhook-outage.md",
+     "tables/payments.md",
+     "policies/incident-severity.md"
+    ]
+   },
+   "D structured-hybrid": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "runbooks/payment-webhook-outage.md",
+     "tables/payments.md",
+     "policies/incident-severity.md"
+    ]
+   }
+  },
+  {
+   "q": "How many days do we have to complete a GDPR erasure request?",
+   "cat": "lookup",
+   "gold": [
+    "runbooks/gdpr-deletion.md"
+   ],
+   "A naive-dense": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "runbooks/gdpr-deletion.md",
+     "apis/webhooks.md",
+     "policies/data-retention.md",
+     "apis/deprecations.md",
+     "runbooks/schema-migration.md"
+    ]
+   },
+   "B naive-bm25": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "runbooks/gdpr-deletion.md",
+     "metrics/mau.md",
+     "policies/data-retention.md",
+     "tables/refunds.md",
+     "metrics/activation-rate.md"
+    ]
+   },
+   "C naive-hybrid": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "runbooks/gdpr-deletion.md",
+     "policies/data-retention.md",
+     "apis/webhooks.md",
+     "metrics/nrr.md",
+     "metrics/activation-rate.md"
+    ]
+   },
+   "D structured-hybrid": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "runbooks/gdpr-deletion.md",
+     "policies/data-retention.md",
+     "runbooks/payment-webhook-outage.md"
+    ]
+   }
+  },
+  {
+   "q": "After how long does an unacknowledged page escalate to the secondary?",
+   "cat": "lookup",
+   "gold": [
+    "runbooks/oncall-escalation.md"
+   ],
+   "A naive-dense": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "runbooks/schema-migration.md",
+     "runbooks/oncall-escalation.md",
+     "runbooks/freshness-alert.md",
+     "tables/sessions.md",
+     "metrics/churn-rate.md"
+    ]
+   },
+   "B naive-bm25": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "runbooks/oncall-escalation.md",
+     "runbooks/freshness-alert.md",
+     "runbooks/warehouse-cost-spike.md",
+     "runbooks/schema-migration.md"
+    ]
+   },
+   "C naive-hybrid": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "runbooks/oncall-escalation.md",
+     "runbooks/schema-migration.md",
+     "runbooks/freshness-alert.md",
+     "tables/sessions.md",
+     "metrics/churn-rate.md"
+    ]
+   },
+   "D structured-hybrid": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "runbooks/oncall-escalation.md",
+     "runbooks/freshness-alert.md",
+     "apis/webhooks.md",
+     "policies/data-retention.md",
+     "tables/sessions.md"
+    ]
+   }
+  },
+  {
+   "q": "What is usually the culprit in a warehouse cost spike?",
+   "cat": "lookup",
+   "gold": [
+    "runbooks/warehouse-cost-spike.md"
+   ],
+   "A naive-dense": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "runbooks/warehouse-cost-spike.md",
+     "runbooks/payment-webhook-outage.md",
+     "tables/payments.md",
+     "tables/events_raw.md",
+     "runbooks/freshness-alert.md"
+    ]
+   },
+   "B naive-bm25": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "tables/events_raw.md",
+     "runbooks/warehouse-cost-spike.md",
+     "policies/vendor-approval.md",
+     "apis/auth-api.md",
+     "metrics/cac.md"
+    ]
+   },
+   "C naive-hybrid": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "runbooks/warehouse-cost-spike.md",
+     "tables/events_raw.md",
+     "runbooks/freshness-alert.md",
+     "tables/orders.md",
+     "runbooks/payment-webhook-outage.md"
+    ]
+   },
+   "D structured-hybrid": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "runbooks/warehouse-cost-spike.md",
+     "tables/events_raw.md",
+     "runbooks/payment-webhook-outage.md"
+    ]
+   }
+  },
+  {
+   "q": "How long must you dual-write before a schema cutover?",
+   "cat": "lookup",
+   "gold": [
+    "runbooks/schema-migration.md"
+   ],
+   "A naive-dense": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "runbooks/schema-migration.md",
+     "tables/subscriptions.md",
+     "tables/sessions.md",
+     "policies/data-retention.md"
+    ]
+   },
+   "B naive-bm25": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "runbooks/schema-migration.md",
+     "tables/events_raw.md",
+     "tables/sessions.md",
+     "tables/refunds.md"
+    ]
+   },
+   "C naive-hybrid": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "runbooks/schema-migration.md",
+     "tables/sessions.md",
+     "tables/events_raw.md",
+     "tables/subscriptions.md"
+    ]
+   },
+   "D structured-hybrid": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "runbooks/schema-migration.md",
+     "policies/data-retention.md",
+     "tables/subscriptions.md",
+     "runbooks/gdpr-deletion.md"
+    ]
+   }
+  },
+  {
+   "q": "How long is a v2 auth token valid?",
+   "cat": "lookup",
+   "gold": [
+    "apis/auth-api.md"
+   ],
+   "A naive-dense": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "apis/auth-api.md",
+     "apis/webhooks.md",
+     "runbooks/gdpr-deletion.md",
+     "apis/deprecations.md",
+     "policies/access-control.md"
+    ]
+   },
+   "B naive-bm25": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "apis/auth-api.md",
+     "apis/deprecations.md",
+     "apis/rate-limits.md",
+     "tables/sessions.md",
+     "tables/refunds.md"
+    ]
+   },
+   "C naive-hybrid": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "apis/auth-api.md",
+     "apis/deprecations.md",
+     "apis/webhooks.md",
+     "tables/sessions.md",
+     "apis/rate-limits.md"
+    ]
+   },
+   "D structured-hybrid": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "apis/auth-api.md",
+     "apis/deprecations.md",
+     "policies/data-retention.md",
+     "apis/rate-limits.md"
+    ]
+   }
+  },
+  {
+   "q": "How long are idempotency keys honored on order creation?",
+   "cat": "lookup",
+   "gold": [
+    "apis/orders-api.md"
+   ],
+   "A naive-dense": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "apis/orders-api.md",
+     "runbooks/gdpr-deletion.md",
+     "apis/webhooks.md",
+     "policies/access-control.md",
+     "tables/orders.md"
+    ]
+   },
+   "B naive-bm25": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "apis/orders-api.md",
+     "tables/refunds.md",
+     "runbooks/gdpr-deletion.md",
+     "tables/customers.md",
+     "metrics/ltv-90d.md"
+    ]
+   },
+   "C naive-hybrid": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "apis/orders-api.md",
+     "runbooks/gdpr-deletion.md",
+     "tables/orders.md",
+     "tables/refunds.md",
+     "tables/customers.md"
+    ]
+   },
+   "D structured-hybrid": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "apis/orders-api.md",
+     "tables/orders.md",
+     "runbooks/gdpr-deletion.md",
+     "apis/auth-api.md"
+    ]
+   }
+  },
+  {
+   "q": "What is the extra rate cap on the orders list endpoint?",
+   "cat": "lookup",
+   "gold": [
+    "apis/rate-limits.md"
+   ],
+   "A naive-dense": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "apis/rate-limits.md",
+     "apis/orders-api.md",
+     "metrics/ltv-90d.md",
+     "tables/events_raw.md",
+     "tables/refunds.md"
+    ]
+   },
+   "B naive-bm25": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "apis/rate-limits.md",
+     "apis/orders-api.md",
+     "apis/webhooks.md",
+     "runbooks/freshness-alert.md",
+     "tables/customers.md"
+    ]
+   },
+   "C naive-hybrid": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "apis/rate-limits.md",
+     "apis/orders-api.md",
+     "tables/orders.md",
+     "metrics/ltv-90d.md",
+     "runbooks/freshness-alert.md"
+    ]
+   },
+   "D structured-hybrid": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "apis/rate-limits.md",
+     "apis/orders-api.md",
+     "tables/orders.md"
+    ]
+   }
+  },
+  {
+   "q": "When is the XML export being removed?",
+   "cat": "lookup",
+   "gold": [
+    "apis/deprecations.md"
+   ],
+   "A naive-dense": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "apis/deprecations.md",
+     "tables/events_raw.md",
+     "apis/auth-api.md",
+     "runbooks/schema-migration.md",
+     "tables/refunds.md"
+    ]
+   },
+   "B naive-bm25": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "apis/deprecations.md",
+     "metrics/cac.md",
+     "apis/auth-api.md",
+     "runbooks/freshness-alert.md",
+     "metrics/nrr.md"
+    ]
+   },
+   "C naive-hybrid": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "apis/deprecations.md",
+     "apis/auth-api.md",
+     "runbooks/freshness-alert.md",
+     "metrics/nrr.md",
+     "runbooks/payment-webhook-outage.md"
+    ]
+   },
+   "D structured-hybrid": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "apis/deprecations.md",
+     "runbooks/payment-webhook-outage.md",
+     "apis/auth-api.md",
+     "runbooks/freshness-alert.md"
+    ]
+   }
+  },
+  {
+   "q": "How long are financial records retained?",
+   "cat": "lookup",
+   "gold": [
+    "policies/data-retention.md"
+   ],
+   "A naive-dense": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "policies/data-retention.md",
+     "tables/orders_legacy.md",
+     "tables/events_raw.md",
+     "metrics/nrr.md",
+     "runbooks/gdpr-deletion.md"
+    ]
+   },
+   "B naive-bm25": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "tables/sessions.md",
+     "policies/data-retention.md",
+     "metrics/activation-rate.md",
+     "tables/refunds.md",
+     "tables/orders.md"
+    ]
+   },
+   "C naive-hybrid": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "policies/data-retention.md",
+     "metrics/ltv-90d.md",
+     "tables/sessions.md",
+     "runbooks/gdpr-deletion.md",
+     "tables/refunds.md"
+    ]
+   },
+   "D structured-hybrid": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "policies/data-retention.md",
+     "metrics/nrr.md"
+    ]
+   }
+  },
+  {
+   "q": "A freshness alert on orders turns out to be a source-system failure \u2014 what severity is it and who is paged?",
+   "cat": "multihop",
+   "gold": [
+    "runbooks/freshness-alert.md",
+    "policies/incident-severity.md"
+   ],
+   "A naive-dense": {
+    "allrecall": false,
+    "recall": 0.5,
+    "docs": [
+     "runbooks/freshness-alert.md",
+     "tables/orders.md",
+     "runbooks/payment-webhook-outage.md",
+     "tables/refunds.md"
+    ]
+   },
+   "B naive-bm25": {
+    "allrecall": false,
+    "recall": 0.5,
+    "docs": [
+     "runbooks/freshness-alert.md",
+     "tables/orders.md",
+     "runbooks/oncall-escalation.md",
+     "apis/webhooks.md",
+     "policies/vendor-approval.md"
+    ]
+   },
+   "C naive-hybrid": {
+    "allrecall": false,
+    "recall": 0.5,
+    "docs": [
+     "runbooks/freshness-alert.md",
+     "tables/orders.md",
+     "runbooks/oncall-escalation.md",
+     "tables/orders_legacy.md"
+    ]
+   },
+   "D structured-hybrid": {
+    "allrecall": false,
+    "recall": 0.5,
+    "docs": [
+     "runbooks/freshness-alert.md",
+     "runbooks/oncall-escalation.md",
+     "tables/orders.md"
+    ]
+   }
+  },
+  {
+   "q": "I need unmasked customer emails in staging for a debug session \u2014 what role do I need and how do I get it?",
+   "cat": "multihop",
+   "gold": [
+    "policies/pii-handling.md",
+    "policies/access-control.md"
+   ],
+   "A naive-dense": {
+    "allrecall": false,
+    "recall": 0.5,
+    "docs": [
+     "policies/pii-handling.md",
+     "tables/customers.md",
+     "runbooks/freshness-alert.md",
+     "tables/events_raw.md",
+     "runbooks/gdpr-deletion.md"
+    ]
+   },
+   "B naive-bm25": {
+    "allrecall": false,
+    "recall": 0.0,
+    "docs": [
+     "tables/events_raw.md",
+     "metrics/mau.md",
+     "tables/customers.md",
+     "tables/sessions.md"
+    ]
+   },
+   "C naive-hybrid": {
+    "allrecall": false,
+    "recall": 0.5,
+    "docs": [
+     "tables/events_raw.md",
+     "tables/customers.md",
+     "policies/pii-handling.md",
+     "runbooks/freshness-alert.md",
+     "tables/sessions.md"
+    ]
+   },
+   "D structured-hybrid": {
+    "allrecall": false,
+    "recall": 0.5,
+    "docs": [
+     "tables/customers.md",
+     "policies/pii-handling.md",
+     "runbooks/payment-webhook-outage.md",
+     "tables/sessions.md"
+    ]
+   }
+  },
+  {
+   "q": "Which table feeds churn rate, and what row behavior there makes churn tricky to compute?",
+   "cat": "multihop",
+   "gold": [
+    "metrics/churn-rate.md",
+    "tables/subscriptions.md"
+   ],
+   "A naive-dense": {
+    "allrecall": false,
+    "recall": 0.0,
+    "docs": [
+     "runbooks/warehouse-cost-spike.md",
+     "tables/payments.md",
+     "tables/refunds.md",
+     "tables/orders.md",
+     "tables/events_raw.md"
+    ]
+   },
+   "B naive-bm25": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "tables/subscriptions.md",
+     "tables/sessions.md",
+     "metrics/churn-rate.md",
+     "apis/orders-api.md"
+    ]
+   },
+   "C naive-hybrid": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "tables/subscriptions.md",
+     "tables/sessions.md",
+     "metrics/churn-rate.md",
+     "runbooks/warehouse-cost-spike.md",
+     "runbooks/payment-webhook-outage.md"
+    ]
+   },
+   "D structured-hybrid": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "metrics/churn-rate.md",
+     "tables/subscriptions.md",
+     "tables/sessions.md"
+    ]
+   }
+  },
+  {
+   "q": "How do refunds flow into LTV 90d \u2014 which table and what direction?",
+   "cat": "multihop",
+   "gold": [
+    "metrics/ltv-90d.md",
+    "tables/refunds.md"
+   ],
+   "A naive-dense": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "tables/refunds.md",
+     "tables/orders.md",
+     "metrics/ltv-90d.md"
+    ]
+   },
+   "B naive-bm25": {
+    "allrecall": false,
+    "recall": 0.5,
+    "docs": [
+     "tables/refunds.md",
+     "apis/orders-api.md",
+     "runbooks/payment-webhook-outage.md",
+     "tables/orders.md",
+     "metrics/nrr.md"
+    ]
+   },
+   "C naive-hybrid": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "tables/refunds.md",
+     "tables/orders.md",
+     "metrics/ltv-90d.md"
+    ]
+   },
+   "D structured-hybrid": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "metrics/ltv-90d.md",
+     "tables/refunds.md",
+     "metrics/nrr.md",
+     "tables/orders.md"
+    ]
+   }
+  },
+  {
+   "q": "An order shows in the API but not in analytics \u2014 how fast should it appear and via what path?",
+   "cat": "multihop",
+   "gold": [
+    "apis/orders-api.md",
+    "tables/orders.md"
+   ],
+   "A naive-dense": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "apis/orders-api.md",
+     "runbooks/freshness-alert.md",
+     "tables/orders.md",
+     "runbooks/payment-webhook-outage.md"
+    ]
+   },
+   "B naive-bm25": {
+    "allrecall": false,
+    "recall": 0.5,
+    "docs": [
+     "tables/orders.md",
+     "tables/orders_legacy.md",
+     "runbooks/freshness-alert.md",
+     "runbooks/payment-webhook-outage.md"
+    ]
+   },
+   "C naive-hybrid": {
+    "allrecall": false,
+    "recall": 0.5,
+    "docs": [
+     "tables/orders.md",
+     "runbooks/freshness-alert.md",
+     "runbooks/payment-webhook-outage.md",
+     "tables/orders_legacy.md"
+    ]
+   },
+   "D structured-hybrid": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "apis/orders-api.md",
+     "tables/orders.md",
+     "runbooks/oncall-escalation.md",
+     "runbooks/freshness-alert.md"
+    ]
+   }
+  },
+  {
+   "q": "For a GDPR request, why don't we manually delete raw events, and what certifies their removal?",
+   "cat": "multihop",
+   "gold": [
+    "runbooks/gdpr-deletion.md",
+    "tables/events_raw.md"
+   ],
+   "A naive-dense": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "policies/data-retention.md",
+     "runbooks/gdpr-deletion.md",
+     "tables/events_raw.md",
+     "apis/deprecations.md",
+     "tables/refunds.md"
+    ]
+   },
+   "B naive-bm25": {
+    "allrecall": false,
+    "recall": 0.5,
+    "docs": [
+     "policies/data-retention.md",
+     "tables/sessions.md",
+     "runbooks/gdpr-deletion.md",
+     "runbooks/warehouse-cost-spike.md",
+     "apis/deprecations.md"
+    ]
+   },
+   "C naive-hybrid": {
+    "allrecall": false,
+    "recall": 0.5,
+    "docs": [
+     "policies/data-retention.md",
+     "runbooks/gdpr-deletion.md",
+     "tables/sessions.md",
+     "apis/deprecations.md",
+     "runbooks/warehouse-cost-spike.md"
+    ]
+   },
+   "D structured-hybrid": {
+    "allrecall": false,
+    "recall": 0.5,
+    "docs": [
+     "runbooks/gdpr-deletion.md",
+     "policies/data-retention.md",
+     "apis/deprecations.md"
+    ]
+   }
+  },
+  {
+   "q": "A query against historical 2024 orders needs which table and which access role?",
+   "cat": "multihop",
+   "gold": [
+    "tables/orders_legacy.md",
+    "policies/access-control.md"
+   ],
+   "A naive-dense": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "tables/orders_legacy.md",
+     "tables/orders.md",
+     "tables/customers.md",
+     "policies/access-control.md",
+     "tables/subscriptions.md"
+    ]
+   },
+   "B naive-bm25": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "tables/orders_legacy.md",
+     "metrics/nrr.md",
+     "policies/access-control.md",
+     "policies/data-retention.md",
+     "policies/pii-handling.md"
+    ]
+   },
+   "C naive-hybrid": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "tables/orders_legacy.md",
+     "policies/access-control.md",
+     "tables/customers.md",
+     "tables/orders.md"
+    ]
+   },
+   "D structured-hybrid": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "tables/orders_legacy.md",
+     "policies/access-control.md",
+     "tables/orders.md",
+     "policies/pii-handling.md"
+    ]
+   }
+  },
+  {
+   "q": "Sending customer PII to an unapproved vendor \u2014 what severity is that and who must be notified?",
+   "cat": "multihop",
+   "gold": [
+    "policies/vendor-approval.md",
+    "policies/incident-severity.md"
+   ],
+   "A naive-dense": {
+    "allrecall": false,
+    "recall": 0.5,
+    "docs": [
+     "policies/vendor-approval.md",
+     "policies/pii-handling.md",
+     "policies/access-control.md",
+     "apis/webhooks.md",
+     "tables/customers.md"
+    ]
+   },
+   "B naive-bm25": {
+    "allrecall": false,
+    "recall": 0.5,
+    "docs": [
+     "policies/vendor-approval.md",
+     "apis/webhooks.md",
+     "tables/customers.md",
+     "runbooks/freshness-alert.md"
+    ]
+   },
+   "C naive-hybrid": {
+    "allrecall": false,
+    "recall": 0.5,
+    "docs": [
+     "policies/vendor-approval.md",
+     "apis/webhooks.md",
+     "tables/customers.md",
+     "policies/pii-handling.md",
+     "policies/access-control.md"
+    ]
+   },
+   "D structured-hybrid": {
+    "allrecall": false,
+    "recall": 0.5,
+    "docs": [
+     "policies/vendor-approval.md",
+     "apis/webhooks.md",
+     "tables/customers.md",
+     "policies/pii-handling.md",
+     "runbooks/freshness-alert.md"
+    ]
+   }
+  },
+  {
+   "q": "MAU looks flat but sessions volume grew \u2014 which exclusion in the metric could explain it and where do sessions come from?",
+   "cat": "multihop",
+   "gold": [
+    "metrics/mau.md",
+    "tables/sessions.md"
+   ],
+   "A naive-dense": {
+    "allrecall": false,
+    "recall": 0.5,
+    "docs": [
+     "tables/events_raw.md",
+     "tables/sessions.md",
+     "metrics/nrr.md",
+     "runbooks/payment-webhook-outage.md"
+    ]
+   },
+   "B naive-bm25": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "runbooks/payment-webhook-outage.md",
+     "metrics/mau.md",
+     "metrics/activation-rate.md",
+     "tables/sessions.md",
+     "metrics/cac.md"
+    ]
+   },
+   "C naive-hybrid": {
+    "allrecall": false,
+    "recall": 0.5,
+    "docs": [
+     "runbooks/payment-webhook-outage.md",
+     "tables/sessions.md",
+     "tables/events_raw.md",
+     "policies/data-retention.md"
+    ]
+   },
+   "D structured-hybrid": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "tables/sessions.md",
+     "metrics/mau.md",
+     "metrics/activation-rate.md"
+    ]
+   }
+  },
+  {
+   "q": "List everything currently deprecated or scheduled for removal.",
+   "cat": "global",
+   "gold": [
+    "tables/orders_legacy.md",
+    "apis/deprecations.md",
+    "apis/auth-api.md"
+   ],
+   "A naive-dense": {
+    "allrecall": false,
+    "recall": 0.67,
+    "docs": [
+     "apis/deprecations.md",
+     "tables/events_raw.md",
+     "tables/orders_legacy.md",
+     "policies/access-control.md",
+     "policies/data-retention.md"
+    ]
+   },
+   "B naive-bm25": {
+    "allrecall": false,
+    "recall": 0.67,
+    "docs": [
+     "tables/orders_legacy.md",
+     "policies/incident-severity.md",
+     "apis/deprecations.md",
+     "apis/rate-limits.md"
+    ]
+   },
+   "C naive-hybrid": {
+    "allrecall": false,
+    "recall": 0.67,
+    "docs": [
+     "tables/orders_legacy.md",
+     "apis/deprecations.md",
+     "policies/access-control.md",
+     "runbooks/warehouse-cost-spike.md",
+     "tables/sessions.md"
+    ]
+   },
+   "D structured-hybrid": {
+    "allrecall": false,
+    "recall": 0.67,
+    "docs": [
+     "apis/deprecations.md",
+     "tables/orders_legacy.md",
+     "policies/access-control.md"
+    ]
+   }
+  },
+  {
+   "q": "Summarize our full data retention posture across raw, modeled, and financial data.",
+   "cat": "global",
+   "gold": [
+    "policies/data-retention.md",
+    "tables/events_raw.md",
+    "tables/sessions.md"
+   ],
+   "A naive-dense": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "policies/data-retention.md",
+     "tables/events_raw.md",
+     "tables/sessions.md",
+     "runbooks/warehouse-cost-spike.md"
+    ]
+   },
+   "B naive-bm25": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "policies/data-retention.md",
+     "tables/events_raw.md",
+     "runbooks/warehouse-cost-spike.md",
+     "tables/sessions.md"
+    ]
+   },
+   "C naive-hybrid": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "policies/data-retention.md",
+     "tables/events_raw.md",
+     "tables/sessions.md",
+     "runbooks/warehouse-cost-spike.md"
+    ]
+   },
+   "D structured-hybrid": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "policies/data-retention.md",
+     "tables/events_raw.md",
+     "tables/sessions.md"
+    ]
+   }
+  },
+  {
+   "q": "In how many different ways do refunds affect our revenue metrics?",
+   "cat": "global",
+   "gold": [
+    "tables/refunds.md",
+    "metrics/ltv-90d.md",
+    "metrics/nrr.md"
+   ],
+   "A naive-dense": {
+    "allrecall": false,
+    "recall": 0.67,
+    "docs": [
+     "tables/refunds.md",
+     "metrics/ltv-90d.md",
+     "tables/orders.md",
+     "runbooks/payment-webhook-outage.md"
+    ]
+   },
+   "B naive-bm25": {
+    "allrecall": false,
+    "recall": 0.33,
+    "docs": [
+     "tables/refunds.md",
+     "tables/orders.md",
+     "runbooks/payment-webhook-outage.md",
+     "metrics/mau.md"
+    ]
+   },
+   "C naive-hybrid": {
+    "allrecall": false,
+    "recall": 0.67,
+    "docs": [
+     "tables/refunds.md",
+     "tables/orders.md",
+     "runbooks/payment-webhook-outage.md",
+     "metrics/ltv-90d.md"
+    ]
+   },
+   "D structured-hybrid": {
+    "allrecall": true,
+    "recall": 1.0,
+    "docs": [
+     "tables/refunds.md",
+     "metrics/ltv-90d.md",
+     "metrics/nrr.md"
+    ]
+   }
+  }
+ ]
+}

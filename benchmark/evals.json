@@ -1,0 +1,269 @@
+[
+ {
+  "q": "What is the freshness SLA on the orders table?",
+  "gold": [
+   "tables/orders.md"
+  ],
+  "cat": "lookup"
+ },
+ {
+  "q": "Which column joins orders to customers?",
+  "gold": [
+   "tables/orders.md"
+  ],
+  "cat": "lookup"
+ },
+ {
+  "q": "Why was the legacy orders table deprecated?",
+  "gold": [
+   "tables/orders_legacy.md"
+  ],
+  "cat": "lookup"
+ },
+ {
+  "q": "How long are raw product events retained?",
+  "gold": [
+   "tables/events_raw.md"
+  ],
+  "cat": "lookup"
+ },
+ {
+  "q": "Which table should I use for long-range engagement analysis beyond 90 days?",
+  "gold": [
+   "tables/sessions.md"
+  ],
+  "cat": "lookup"
+ },
+ {
+  "q": "What happens to the payments table when processor webhooks back up?",
+  "gold": [
+   "tables/payments.md"
+  ],
+  "cat": "lookup"
+ },
+ {
+  "q": "Are refunds reflected in the orders table total_usd column?",
+  "gold": [
+   "tables/orders.md"
+  ],
+  "cat": "lookup"
+ },
+ {
+  "q": "What is excluded from the NRR calculation?",
+  "gold": [
+   "metrics/nrr.md"
+  ],
+  "cat": "lookup"
+ },
+ {
+  "q": "Why do naive queries overstate churn by about 3x?",
+  "gold": [
+   "metrics/churn-rate.md"
+  ],
+  "cat": "lookup"
+ },
+ {
+  "q": "Does LTV 90d include shipping charges?",
+  "gold": [
+   "metrics/ltv-90d.md"
+  ],
+  "cat": "lookup"
+ },
+ {
+  "q": "What counts as an activated signup?",
+  "gold": [
+   "metrics/activation-rate.md"
+  ],
+  "cat": "lookup"
+ },
+ {
+  "q": "Why do the board MAU number and the product dashboard MAU differ?",
+  "gold": [
+   "metrics/mau.md"
+  ],
+  "cat": "lookup"
+ },
+ {
+  "q": "Are brand campaigns included in CAC?",
+  "gold": [
+   "metrics/cac.md"
+  ],
+  "cat": "lookup"
+ },
+ {
+  "q": "Who gets paged when the freshness alert is caused by the source system?",
+  "gold": [
+   "runbooks/freshness-alert.md"
+  ],
+  "cat": "lookup"
+ },
+ {
+  "q": "When does a payment webhook gap become a SEV-2?",
+  "gold": [
+   "runbooks/payment-webhook-outage.md"
+  ],
+  "cat": "lookup"
+ },
+ {
+  "q": "How many days do we have to complete a GDPR erasure request?",
+  "gold": [
+   "runbooks/gdpr-deletion.md"
+  ],
+  "cat": "lookup"
+ },
+ {
+  "q": "After how long does an unacknowledged page escalate to the secondary?",
+  "gold": [
+   "runbooks/oncall-escalation.md"
+  ],
+  "cat": "lookup"
+ },
+ {
+  "q": "What is usually the culprit in a warehouse cost spike?",
+  "gold": [
+   "runbooks/warehouse-cost-spike.md"
+  ],
+  "cat": "lookup"
+ },
+ {
+  "q": "How long must you dual-write before a schema cutover?",
+  "gold": [
+   "runbooks/schema-migration.md"
+  ],
+  "cat": "lookup"
+ },
+ {
+  "q": "How long is a v2 auth token valid?",
+  "gold": [
+   "apis/auth-api.md"
+  ],
+  "cat": "lookup"
+ },
+ {
+  "q": "How long are idempotency keys honored on order creation?",
+  "gold": [
+   "apis/orders-api.md"
+  ],
+  "cat": "lookup"
+ },
+ {
+  "q": "What is the extra rate cap on the orders list endpoint?",
+  "gold": [
+   "apis/rate-limits.md"
+  ],
+  "cat": "lookup"
+ },
+ {
+  "q": "When is the XML export being removed?",
+  "gold": [
+   "apis/deprecations.md"
+  ],
+  "cat": "lookup"
+ },
+ {
+  "q": "How long are financial records retained?",
+  "gold": [
+   "policies/data-retention.md"
+  ],
+  "cat": "lookup"
+ },
+ {
+  "q": "A freshness alert on orders turns out to be a source-system failure \u2014 what severity is it and who is paged?",
+  "gold": [
+   "runbooks/freshness-alert.md",
+   "policies/incident-severity.md"
+  ],
+  "cat": "multihop"
+ },
+ {
+  "q": "I need unmasked customer emails in staging for a debug session \u2014 what role do I need and how do I get it?",
+  "gold": [
+   "policies/pii-handling.md",
+   "policies/access-control.md"
+  ],
+  "cat": "multihop"
+ },
+ {
+  "q": "Which table feeds churn rate, and what row behavior there makes churn tricky to compute?",
+  "gold": [
+   "metrics/churn-rate.md",
+   "tables/subscriptions.md"
+  ],
+  "cat": "multihop"
+ },
+ {
+  "q": "How do refunds flow into LTV 90d \u2014 which table and what direction?",
+  "gold": [
+   "metrics/ltv-90d.md",
+   "tables/refunds.md"
+  ],
+  "cat": "multihop"
+ },
+ {
+  "q": "An order shows in the API but not in analytics \u2014 how fast should it appear and via what path?",
+  "gold": [
+   "apis/orders-api.md",
+   "tables/orders.md"
+  ],
+  "cat": "multihop"
+ },
+ {
+  "q": "For a GDPR request, why don't we manually delete raw events, and what certifies their removal?",
+  "gold": [
+   "runbooks/gdpr-deletion.md",
+   "tables/events_raw.md"
+  ],
+  "cat": "multihop"
+ },
+ {
+  "q": "A query against historical 2024 orders needs which table and which access role?",
+  "gold": [
+   "tables/orders_legacy.md",
+   "policies/access-control.md"
+  ],
+  "cat": "multihop"
+ },
+ {
+  "q": "Sending customer PII to an unapproved vendor \u2014 what severity is that and who must be notified?",
+  "gold": [
+   "policies/vendor-approval.md",
+   "policies/incident-severity.md"
+  ],
+  "cat": "multihop"
+ },
+ {
+  "q": "MAU looks flat but sessions volume grew \u2014 which exclusion in the metric could explain it and where do sessions come from?",
+  "gold": [
+   "metrics/mau.md",
+   "tables/sessions.md"
+  ],
+  "cat": "multihop"
+ },
+ {
+  "q": "List everything currently deprecated or scheduled for removal.",
+  "gold": [
+   "tables/orders_legacy.md",
+   "apis/deprecations.md",
+   "apis/auth-api.md"
+  ],
+  "cat": "global"
+ },
+ {
+  "q": "Summarize our full data retention posture across raw, modeled, and financial data.",
+  "gold": [
+   "policies/data-retention.md",
+   "tables/events_raw.md",
+   "tables/sessions.md"
+  ],
+  "cat": "global"
+ },
+ {
+  "q": "In how many different ways do refunds affect our revenue metrics?",
+  "gold": [
+   "tables/refunds.md",
+   "metrics/ltv-90d.md",
+   "metrics/nrr.md"
+  ],
+  "cat": "global"
+ }
+]
