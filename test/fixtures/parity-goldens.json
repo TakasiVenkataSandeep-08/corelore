@@ -1,0 +1,205 @@
+{
+ "tokenizer": [
+  {
+   "input": "What is the freshness SLA on the orders table?",
+   "tokens": [
+    "what",
+    "is",
+    "the",
+    "freshness",
+    "sla",
+    "on",
+    "the",
+    "orders",
+    "table"
+   ]
+  },
+  {
+   "input": "Join to customers via customer_id (FK).",
+   "tokens": [
+    "join",
+    "to",
+    "customers",
+    "via",
+    "customer",
+    "id",
+    "fk"
+   ]
+  },
+  {
+   "input": "GDPR: 30-day erasure; SEV-2 within 4h!",
+   "tokens": [
+    "gdpr",
+    "30",
+    "day",
+    "erasure",
+    "sev",
+    "2",
+    "within",
+    "4h"
+   ]
+  },
+  {
+   "input": "total_usd NUMERIC pre-refund",
+   "tokens": [
+    "total",
+    "usd",
+    "numeric",
+    "pre",
+    "refund"
+   ]
+  },
+  {
+   "input": "Rate-limits are 100 req/s per API key",
+   "tokens": [
+    "rate",
+    "limits",
+    "are",
+    "100",
+    "req",
+    "s",
+    "per",
+    "api",
+    "key"
+   ]
+  },
+  {
+   "input": "  MiXeD CaSe   And---dashes__underscores  ",
+   "tokens": [
+    "mixed",
+    "case",
+    "and",
+    "dashes",
+    "underscores"
+   ]
+  },
+  {
+   "input": "unicode café naïve résumé ok",
+   "tokens": [
+    "unicode",
+    "caf",
+    "na",
+    "ve",
+    "r",
+    "sum",
+    "ok"
+   ]
+  },
+  {
+   "input": "",
+   "tokens": []
+  },
+  {
+   "input": "12345 67a89 a1b2c3",
+   "tokens": [
+    "12345",
+    "67a89",
+    "a1b2c3"
+   ]
+  },
+  {
+   "input": "C'est l'été: qu'est-ce que c'est?",
+   "tokens": [
+    "c",
+    "est",
+    "l",
+    "t",
+    "qu",
+    "est",
+    "ce",
+    "que",
+    "c",
+    "est"
+   ]
+  }
+ ],
+ "parse": [
+  {
+   "raw": "---\ntitle: Orders\ntype: Table\n---\n\n# Body\ntext\n",
+   "fm": {
+    "title": "Orders",
+    "type": "Table"
+   },
+   "body": "# Body\ntext"
+  },
+  {
+   "raw": "no frontmatter at all\n# Heading\n",
+   "fm": {},
+   "body": "no frontmatter at all\n# Heading"
+  },
+  {
+   "raw": "---\ntitle: Unclosed\nnever closes",
+   "fm": {},
+   "body": "---\ntitle: Unclosed\nnever closes"
+  },
+  {
+   "raw": "---\nurl: https://example.com/x\nowner: data-team\nnot a kv line\n---\nbody",
+   "fm": {
+    "url": "https://example.com/x",
+    "owner": "data-team"
+   },
+   "body": "body"
+  },
+  {
+   "raw": "---\n---\nempty fm",
+   "fm": {},
+   "body": "empty fm"
+  },
+  {
+   "raw": "--- starts with dashes but inline second --- here\nrest of body",
+   "fm": {},
+   "body": "--- starts with dashes but inline second --- here\nrest of body"
+  },
+  {
+   "raw": "---\nkey:   spaced value   \n---\n  body with --- inside  \n",
+   "fm": {
+    "key": "spaced value"
+   },
+   "body": "body with --- inside"
+  },
+  {
+   "raw": "---\ntitle: alpha --- beta\nstatus: deprecated\nowner: bob\n---\nbody survives",
+   "fm": {
+    "title": "alpha --- beta",
+    "status": "deprecated",
+    "owner": "bob"
+   },
+   "body": "body survives"
+  }
+ ],
+ "chunk_orders": {
+  "fm": {
+   "type": "BigQuery Table",
+   "title": "Orders",
+   "description": "One row per completed customer order across all channels.",
+   "tags": "[sales, orders, core]",
+   "timestamp": "2026-06-20T00:00:00Z"
+  },
+  "chunks": [
+   {
+    "doc": "tables/orders.md",
+    "text": "This is the canonical source for order data. It replaced the legacy pipeline in March 2026 and is the only table the analytics team should query for new work.",
+    "index_text": "[Orders | BigQuery Table] One row per completed customer order across all channels. > Overview: This is the canonical source for order data. It replaced the legacy pipeline in March 2026 and is the only table the analytics team should query for new work.",
+    "loc": "Overview"
+   },
+   {
+    "doc": "tables/orders.md",
+    "text": "| Column | Type | Description |\n|---|---|---|\n| order_id | STRING | Globally unique order identifier |\n| customer_id | STRING | FK to [customers](/tables/customers.md) |\n| total_usd | NUMERIC | Order total in USD, pre-refund |\n| status | STRING | placed, shipped, cancelled |\n| placed_at | TIMESTAMP | Submission time (UTC) |",
+    "index_text": "[Orders | BigQuery Table] One row per completed customer order across all channels. > Schema: | Column | Type | Description |\n|---|---|---|\n| order_id | STRING | Globally unique order identifier |\n| customer_id | STRING | FK to [customers](/tables/customers.md) |\n| total_usd | NUMERIC | Order total in USD, pre-refund |\n| status | STRING | placed, shipped, cancelled |\n| placed_at | TIMESTAMP | Submission time (UTC) |",
+    "loc": "Schema"
+   },
+   {
+    "doc": "tables/orders.md",
+    "text": "It is loaded every 15 minutes by the ingestion job. It carries a 30-minute freshness SLA; when it lags beyond that, the on-call alert fires. See the [freshness runbook](/runbooks/freshness-alert.md).",
+    "index_text": "[Orders | BigQuery Table] One row per completed customer order across all channels. > Freshness: It is loaded every 15 minutes by the ingestion job. It carries a 30-minute freshness SLA; when it lags beyond that, the on-call alert fires. See the [freshness runbook](/runbooks/freshness-alert.md).",
+    "loc": "Freshness"
+   },
+   {
+    "doc": "tables/orders.md",
+    "text": "Join to [customers](/tables/customers.md) via customer_id. Refund adjustments live in [refunds](/tables/refunds.md) and are NOT reflected in total_usd.",
+    "index_text": "[Orders | BigQuery Table] One row per completed customer order across all channels. > Joins: Join to [customers](/tables/customers.md) via customer_id. Refund adjustments live in [refunds](/tables/refunds.md) and are NOT reflected in total_usd.",
+    "loc": "Joins"
+   }
+  ]
+ }
+}
