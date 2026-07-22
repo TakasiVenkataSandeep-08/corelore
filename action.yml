@@ -1,0 +1,46 @@
+name: 'Corelore Knowledge CI'
+description: 'Run corelore golden-question tests over a markdown folder; fail the build when a doc edit breaks an answer.'
+branding:
+  icon: 'check-circle'
+  color: 'green'
+inputs:
+  path:
+    description: 'Folder of markdown to test (must contain an evals/ directory).'
+    required: true
+  baseline:
+    description: 'Baseline results file to diff against.'
+    required: false
+    default: ''
+  grounded:
+    description: 'Also run LLM-judged Grounded Accuracy (needs a provider key; report-only unless grounded-gate is set).'
+    required: false
+    default: 'false'
+  grounded-gate:
+    description: 'Fail the build if Grounded Accuracy falls below this percentage.'
+    required: false
+    default: ''
+  node-version:
+    description: 'Node.js version.'
+    required: false
+    default: '20'
+runs:
+  using: 'composite'
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: ${{ inputs.node-version }}
+    - name: Cache corelore models
+      uses: actions/cache@v4
+      with:
+        path: ~/.cache/corelore
+        key: corelore-models-v1
+    - name: Run corelore eval
+      shell: bash
+      run: |
+        args=(eval "${{ inputs.path }}" --format github)
+        [ -n "${{ inputs.baseline }}" ] && args+=(--baseline "${{ inputs.baseline }}")
+        if [ "${{ inputs.grounded }}" = "true" ]; then
+          args+=(--grounded --yes)
+          [ -n "${{ inputs.grounded-gate }}" ] && args+=(--grounded-gate "${{ inputs.grounded-gate }}")
+        fi
+        npx --yes corelore "${args[@]}"

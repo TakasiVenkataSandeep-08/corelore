@@ -1,0 +1,37 @@
+name: ci
+on:
+  push: { branches: [main] }
+  pull_request: {}
+  workflow_dispatch: {}
+  # nightly bench: uncomment to enable
+  # schedule: [{ cron: "0 3 * * *" }]
+jobs:
+  fast:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "${{ matrix.node }}", cache: npm }
+      - run: npm ci
+      - run: npm run lint && npm run typecheck
+      - run: npm test # unit tests only — no network, no model downloads
+  bench:
+    # heavier: downloads the ONNX models (~150MB, cached). Manual + nightly + label.
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || contains(github.event.pull_request.labels.*.name, 'run-bench')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/corelore/models
+          key: corelore-models-v1
+      - run: npm ci && npm run build
+      - run: npm run test:integration
+      - run: npm run bench -- --assert
+      - uses: actions/upload-artifact@v4
+        with: { name: bench-results, path: results-local.json }

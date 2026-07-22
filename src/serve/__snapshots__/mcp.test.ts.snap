@@ -1,0 +1,50 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`MCP server E2E (SDK client, in-memory transport) > exposes exactly the three tools with stable schemas 1`] = `
+[
+  {
+    "description": "Search the knowledge folder. Returns the top-k chunks with citations (doc, heading) and metadata (status, date/age, owner). Deprecated content is flagged in-band with a machine-readable \`deprecated: true\` and rank-penalized, never hidden.",
+    "inputSchema": {
+      "properties": {
+        "k": {
+          "description": "Number of chunks to return (default 5)",
+          "type": "number",
+        },
+        "query": {
+          "description": "The question or search phrase",
+          "type": "string",
+        },
+      },
+      "required": [
+        "query",
+      ],
+      "type": "object",
+    },
+    "name": "search_knowledge",
+  },
+  {
+    "description": "Fetch one document in full by its path relative to the served root (e.g. "tables/orders.md"). Returns frontmatter metadata and the raw body.",
+    "inputSchema": {
+      "properties": {
+        "path": {
+          "description": "Doc path relative to the served root",
+          "type": "string",
+        },
+      },
+      "required": [
+        "path",
+      ],
+      "type": "object",
+    },
+    "name": "get_concept",
+  },
+  {
+    "description": "List every document in the served folder with title, type, description and status — a table of contents for the knowledge base.",
+    "inputSchema": {
+      "properties": {},
+      "type": "object",
+    },
+    "name": "list_map",
+  },
+]
+`;
